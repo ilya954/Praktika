@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Studio — генератор учебного журнала</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">JS</div>
+      <div>
+        <div class="brand-name">Journal Studio</div>
+        <div class="brand-sub">генератор журнала</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="generate">📄 Генерация</button>
+      <button class="nav-item" data-view="catalog">📚 Справочники</button>
+      <button class="nav-item" data-view="about">ℹ️ О сервисе</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="health-dot" class="dot"></span>
+      <span id="health-text">Проверка...</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="view-generate" class="view active">
+      <header class="view-header">
+        <h1>Сборка учебного журнала</h1>
+        <p>Загрузите четыре файла колледжа — сервис соберёт единый Excel-журнал по группе.</p>
+      </header>
+      <div class="upload-grid">
+        <div class="upload-card" data-kind="contingent">
+          <div class="upload-icon">👥</div>
+          <div class="upload-title">Контингент</div>
+          <div class="upload-hint">.docx — список студентов</div>
+          <input type="file" accept=".docx" hidden>
+          <div class="upload-status">не выбран</div>
+        </div>
+        <div class="upload-card" data-kind="plans">
+          <div class="upload-icon">📖</div>
+          <div class="upload-title">Тематические планы</div>
+          <div class="upload-hint">.docx — темы и часы</div>
+          <input type="file" accept=".docx" hidden>
+          <div class="upload-status">не выбран</div>
+        </div>
+        <div class="upload-card" data-kind="schedule">
+          <div class="upload-icon">🗓️</div>
+          <div class="upload-title">Расписание ФГОС</div>
+          <div class="upload-hint">.xlsx — уч. планы + расписание</div>
+          <input type="file" accept=".xlsx" hidden>
+          <div class="upload-status">не выбран</div>
+        </div>
+        <div class="upload-card" data-kind="lxp">
+          <div class="upload-icon">📊</div>
+          <div class="upload-title">Выгрузка LXP</div>
+          <div class="upload-hint">.xlsx — успеваемость</div>
+          <input type="file" accept=".xlsx" hidden>
+          <div class="upload-status">не выбран</div>
+        </div>
+      </div>
+      <div class="actions">
+        <input type="text" id="group-input" placeholder="Группа (необязательно)">
+        <button id="generate-btn" class="btn primary">Сформировать журнал</button>
+      </div>
+      <div id="result" class="result hidden"></div>
+    </section>
+
+    <section id="view-catalog" class="view">
+      <header class="view-header">
+        <h1>Справочники</h1>
+        <p>Управление предметами и преподавателями.</p>
+      </header>
+      <div class="catalog-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Предметы</h2>
+            <form id="subject-form" class="inline-form">
+              <input name="fgosName" placeholder="ФГОС-название" required>
+              <input name="scheduleName" placeholder="Название в расписании">
+              <button class="btn">Добавить</button>
+            </form>
+          </div>
+          <ul id="subject-list" class="list"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Преподаватели</h2>
+            <form id="teacher-form" class="inline-form">
+              <input name="fullName" placeholder="ФИО" required>
+              <button class="btn">Добавить</button>
+            </form>
+          </div>
+          <ul id="teacher-list" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-about" class="view">
+      <header class="view-header">
+        <h1>О сервисе</h1>
+        <p>Journal Studio — сервис автоматической генерации учебного журнала (Excel).</p>
+      </header>
+      <div class="panel">
+        <h2>Стек</h2>
+        <ul>
+          <li>Java 17 · Javalin 6 · Jackson · Apache POI</li>
+          <li>Vanilla JS · CSS (без сборки)</li>
+          <li>JUnit 5 · GitHub Actions</li>
+        </ul>
+        <h2>API</h2>
+        <pre>GET    /api/v1/health
+GET    /api/v1/catalog/subjects
+POST   /api/v1/catalog/subjects
+DELETE /api/v1/catalog/subjects/{id}
+GET    /api/v1/catalog/teachers
+POST   /api/v1/catalog/teachers
+DELETE /api/v1/catalog/teachers/{id}
+POST   /api/v1/reports/generate
+GET    /api/v1/reports/{id}/download</pre>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
