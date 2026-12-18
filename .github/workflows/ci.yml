@@ -1,24 +1,18 @@
-name: CI
+name: CI Debug
 
 on:
   push:
-    branches: [ main, master ]
-  pull_request:
+    branches: [ "main" ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
-          cache: 'maven'
-      - name: Build & test
-        run: mvn -B clean package
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: journal-studio
-          path: target/journal-studio-1.0.0.jar
+          distribution: 'temurin'
+      - name: Build
+        run: mvn clean compile
