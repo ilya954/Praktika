@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store
+src/test/resources/samples/*.docx
+src/test/resources/samples/*.xlsx
