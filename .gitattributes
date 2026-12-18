@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.java   text
+*.xml    text
+*.md     text
+*.yml    text
+*.yaml   text
+*.html   text
+*.css    text
+*.js     text
+*.properties text
+
+*.xlsx   binary
+*.docx   binary
+*.jar    binary
